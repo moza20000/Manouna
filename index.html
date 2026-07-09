@@ -6,6 +6,8 @@
     <title>عيد ميلاد سعيد يا منونة ❤️</title>
     <style>
         body { font-family: 'Segoe UI', sans-serif; background: radial-gradient(circle at top right, #1e1b4b, #0b0e14, #000000); background-attachment: fixed; color: #f8fafc; margin: 0; padding: 20px; overflow-x: hidden; min-height: 100vh; }
+        
+        /* تأثير النجوم في الخلفية */
         body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: radial-gradient(white, rgba(255,255,255,.05) 2px, transparent 2px); background-size: 50px 50px; pointer-events: none; z-index: -1; opacity: 0.3; }
 
         .audio-player-container { position: fixed; bottom: 100px; right: 1px; z-index: 9997; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(15px); padding: 10px 15px; border-radius: 50px; border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5); }
@@ -51,7 +53,8 @@
         .featured-image-section { max-width: 600px; margin: 50px auto; padding: 20px; background: rgba(255, 255, 255, 0.03); border-radius: 25px; border: 1px solid rgba(255, 255, 255, 0.08); text-align: center; }
         .featured-image-section img { width: 100%; max-height: 400px; object-fit: cover; border-radius: 20px; margin-bottom: 20px; }
         
-        .heart { position: absolute; bottom: -10%; color: #ff7675; font-size: 40px; animation: fall linear forwards; pointer-events: none; }
+        /* تحديث القلوب المتساقطة */
+        .heart { position: fixed; bottom: -50px; color: #ff7675; font-size: 25px; pointer-events: none; z-index: 9999; animation: fall linear forwards; filter: drop-shadow(0 0 5px rgba(255,118,117,0.8)); }
         @keyframes fall { to { transform: translateY(-110vh) rotate(360deg); } }
     </style>
 </head>
@@ -69,7 +72,7 @@
     </div>
 </div>
 
-<audio src=""></audio>
+<audio src="song.mp3"></audio>
 <div class="top-left-name">
     <img src="sticker.png" style="width: 35px; height: 35px;">
     منونة ❤️
@@ -120,7 +123,6 @@
     <h2>لم تنتهِ المفاجآت بعد.. دوسي هنا 🔒</h2>
 </div>
 
-<div class="audio-player-container"><audio controls><source src="song.mp3" type="audio/mpeg"></audio></div>
 <div class="hearts-container"></div>
 
 <div id="giftPopup" class="popup"><div style="font-size: 3rem;">🎁</div><p style="font-size: 1.3rem; font-weight: bold;">كل سنة وأنتِي بألف خير يا منونة ربنا يجعلها سنة سعيدة عليكِ 😉❤️</p><button class="close-btn" onclick="hidePopup('giftPopup')">إغلاق</button></div>
@@ -128,42 +130,55 @@
 <div id="finalPopup" class="popup"><div style="font-size: 3rem;">💖</div><p style="font-size: 1.3rem; font-weight: bold;">يا رب يكون عامك الجديد مليان أفراح، وتكون سنة نجاح وتميز يا منونة الغالية ❤️</p><button class="close-btn" onclick="hidePopup('finalPopup')">إغلاق</button></div>
 
 <script>
+    // وظائف التحكم
     function checkPassword() { if(document.getElementById('passInput').value === "16/7") document.getElementById('passwordOverlay').style.display = 'none'; else document.getElementById('errorMsg').style.display = 'block'; }
     function showPopup(id) { document.getElementById(id).style.display = 'block'; }
     function hidePopup(id) { document.getElementById(id).style.display = 'none'; }
     function toggleCards() { const cards = document.getElementById('myFourCards'); cards.style.display = (cards.style.display === 'grid') ? 'none' : 'grid'; }
     
+    // التايمر
     function updateTimer() {
-        // تم التحديث هنا للتاريخ المطلوب
         const start = new Date("2008-07-16T00:00:00");
         const now = new Date();
         const diff = now - start;
-        
-        const seconds = Math.floor((diff / 1000) % 60);
-        const minutes = Math.floor((diff / 1000 / 60) % 60);
-        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        const days = Math.floor((diff / (1000 * 60 * 60 * 24)) % 30.4375);
-        const months = Math.floor((diff / (1000 * 60 * 60 * 24 * 30.4375)) % 12);
-        const years = Math.floor(diff / (1000 * 60 * 60 * 24 * 365.25));
-        
-        document.getElementById("years").innerText = years;
-        document.getElementById("months").innerText = months;
-        document.getElementById("days").innerText = days;
-        document.getElementById("hours").innerText = hours;
-        document.getElementById("minutes").innerText = minutes;
-        document.getElementById("seconds").innerText = seconds;
+        document.getElementById("years").innerText = Math.floor(diff / (1000 * 60 * 60 * 24 * 365.25));
+        document.getElementById("months").innerText = Math.floor((diff / (1000 * 60 * 60 * 24 * 30.4375)) % 12);
+        document.getElementById("days").innerText = Math.floor((diff / (1000 * 60 * 60 * 24)) % 30.4375);
+        document.getElementById("hours").innerText = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        document.getElementById("minutes").innerText = Math.floor((diff / (1000 * 60)) % 60);
+        document.getElementById("seconds").innerText = Math.floor((diff / 1000) % 60);
     }
     setInterval(updateTimer, 1000);
     updateTimer();
 
+    // القلوب المتساقطة
     function createHeart() {
-        const heart = document.createElement('div'); heart.innerHTML = '❤️'; heart.className = 'heart';
+        const heart = document.createElement('div'); heart.innerHTML = '🎂'; heart.className = 'heart';
         heart.style.left = Math.random() * 100 + 'vw';
         heart.style.animationDuration = Math.random() * 3 + 4 + 's';
-        document.querySelector('.hearts-container').appendChild(heart);
+        document.body.appendChild(heart);
         setTimeout(() => { heart.remove(); }, 7000);
     }
     setInterval(createHeart, 600);
+
+    // مؤشر القلوب التفاعلي
+    document.addEventListener('mousemove', function(e) {
+        const heart = document.createElement('div');
+        heart.innerHTML = '🎈';
+        heart.style.position = 'fixed';
+        heart.style.left = e.pageX + 'px';
+        heart.style.top = e.pageY + 'px';
+        heart.style.fontSize = '15px';
+        heart.style.pointerEvents = 'none';
+        heart.style.zIndex = '10000';
+        heart.style.transition = 'all 0.5s ease-out';
+        document.body.appendChild(heart);
+        setTimeout(() => {
+            heart.style.opacity = '0';
+            heart.style.transform = 'translateY(-50px) scale(0.5)';
+            setTimeout(() => heart.remove(), 500);
+        }, 10);
+    });
 </script>
 </body>
 </html>
